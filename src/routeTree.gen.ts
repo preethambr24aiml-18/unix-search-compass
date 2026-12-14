@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApiExplorerRouteImport } from './routes/api-explorer'
+import { Route as DatasetRouteImport } from './routes/dataset'
+import { Route as InvertedIndexRouteImport } from './routes/inverted-index'
+import { Route as LogsRouteImport } from './routes/logs'
+import { Route as PaginationRouteImport } from './routes/pagination'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as ServerSearchRouteImport } from './routes/server-search'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiExplorerRoute = ApiExplorerRouteImport.update({
+  id: '/api-explorer',
+  path: '/api-explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatasetRoute = DatasetRouteImport.update({
+  id: '/dataset',
+  path: '/dataset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvertedIndexRoute = InvertedIndexRouteImport.update({
+  id: '/inverted-index',
+  path: '/inverted-index',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogsRoute = LogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaginationRoute = PaginationRouteImport.update({
+  id: '/pagination',
+  path: '/pagination',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServerSearchRoute = ServerSearchRouteImport.update({
+  id: '/server-search',
+  path: '/server-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/api-explorer': typeof ApiExplorerRoute
+  '/dataset': typeof DatasetRoute
+  '/inverted-index': typeof InvertedIndexRoute
+  '/logs': typeof LogsRoute
+  '/pagination': typeof PaginationRoute
+  '/search': typeof SearchRoute
+  '/server-search': typeof ServerSearchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/api-explorer': typeof ApiExplorerRoute
+  '/dataset': typeof DatasetRoute
+  '/inverted-index': typeof InvertedIndexRoute
+  '/logs': typeof LogsRoute
+  '/pagination': typeof PaginationRoute
+  '/search': typeof SearchRoute
+  '/server-search': typeof ServerSearchRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/api-explorer': typeof ApiExplorerRoute
+  '/dataset': typeof DatasetRoute
+  '/inverted-index': typeof InvertedIndexRoute
+  '/logs': typeof LogsRoute
+  '/pagination': typeof PaginationRoute
+  '/search': typeof SearchRoute
+  '/server-search': typeof ServerSearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/api-explorer'
+    | '/dataset'
+    | '/inverted-index'
+    | '/logs'
+    | '/pagination'
+    | '/search'
+    | '/server-search'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/api-explorer'
+    | '/dataset'
+    | '/inverted-index'
+    | '/logs'
+    | '/pagination'
+    | '/search'
+    | '/server-search'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/api-explorer'
+    | '/dataset'
+    | '/inverted-index'
+    | '/logs'
+    | '/pagination'
+    | '/search'
+    | '/server-search'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ApiExplorerRoute: typeof ApiExplorerRoute
+  DatasetRoute: typeof DatasetRoute
+  InvertedIndexRoute: typeof InvertedIndexRoute
+  LogsRoute: typeof LogsRoute
+  PaginationRoute: typeof PaginationRoute
+  SearchRoute: typeof SearchRoute
+  ServerSearchRoute: typeof ServerSearchRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api-explorer': {
+      id: '/api-explorer'
+      path: '/api-explorer'
+      fullPath: '/api-explorer'
+      preLoaderRoute: typeof ApiExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dataset': {
+      id: '/dataset'
+      path: '/dataset'
+      fullPath: '/dataset'
+      preLoaderRoute: typeof DatasetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inverted-index': {
+      id: '/inverted-index'
+      path: '/inverted-index'
+      fullPath: '/inverted-index'
+      preLoaderRoute: typeof InvertedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logs': {
+      id: '/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof LogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagination': {
+      id: '/pagination'
+      path: '/pagination'
+      fullPath: '/pagination'
+      preLoaderRoute: typeof PaginationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/server-search': {
+      id: '/server-search'
+      path: '/server-search'
+      fullPath: '/server-search'
+      preLoaderRoute: typeof ServerSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ApiExplorerRoute: ApiExplorerRoute,
+  DatasetRoute: DatasetRoute,
+  InvertedIndexRoute: InvertedIndexRoute,
+  LogsRoute: LogsRoute,
+  PaginationRoute: PaginationRoute,
+  SearchRoute: SearchRoute,
+  ServerSearchRoute: ServerSearchRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
