@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App state shared across pages lives in `src/lib/store.tsx` (React context in `__root.tsx`); history/stats persist to localStorage. Why: no backend, every page must reflect the same session.
+- Search, indexing and the mock API live in `src/lib/engine.ts` and are always computed from `src/lib/data.ts`; never hardcode results. Why: results must come from the real index.
